@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How to Make Greenery Thai Herbal Hair Oil</title>
+    <!-- We will use Times New Roman as requested -->
+    <style>
+        :root {
+            --brand-green: #0a6847;
+            --brand-light-green: #7aba78;
+            --brand-beige: #f6e9b2;
+            --brand-cream: #fcf8f3;
+            --brand-dark: #333;
+            --font-family: 'Times New Roman', Times, serif;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--brand-cream);
+            color: var(--brand-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 1rem;
+            box-sizing: border-box;
+            overflow: hidden;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 800px;
+            background-color: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border: 2px solid var(--brand-green);
+            overflow: hidden;
+        }
+
+        .app-header {
+            background-color: var(--brand-green);
+            color: white;
+            padding: 1.5rem 2rem;
+            text-align: center;
+            border-bottom: 2px solid var(--brand-beige);
+        }
+
+        .app-header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            font-weight: bold;
+        }
+
+        .app-main {
+            padding: 2rem;
+        }
+
+        /* Animation Stage */
+        .animation-stage {
+            position: relative;
+            width: 100%;
+            height: 350px;
+            background-color: var(--brand-cream);
+            border-radius: 12px;
+            border: 1px solid var(--brand-light-green);
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .stage-element {
+            position: absolute;
+            transition: all 0.8s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            opacity: 0;
+            transform: scale(0.5);
+            font-size: 3rem; /* Emojis as visuals */
+        }
+        
+        /* Specific element positions */
+        .elem-leaves { top: 40%; left: 10%; }
+        .elem-oven { top: 30%; left: 35%; font-size: 6rem; }
+        .elem-dried-leaves { top: 40%; left: 65%; }
+        .elem-double-boiler { top: 25%; left: 30%; font-size: 7rem; }
+        .elem-oil-bottle { top: 40%; left: 10%; }
+        .elem-infused-oil { top: 40%; left: 60%; }
+        .elem-strainer { top: 30%; left: 20%; font-size: 5rem; }
+        .elem-bowl { top: 50%; left: 45%; font-size: 6rem; }
+        .elem-strained-oil { top: 40%; left: 70%; }
+        .elem-vit-e { top: 15%; left: 30%; }
+        .elem-ess-oil { top: 15%; left: 50%; }
+        .elem-final-mix { top: 40%; left: 40%; font-size: 6rem; }
+        .elem-final-bottle { top: 30%; left: 40%; font-size: 7rem; }
+        .elem-finished { top: 40%; left: 50%; transform: translate(-50%, -50%); font-size: 5rem; }
+
+        /* Step Instructions */
+        .step-instructions {
+            background-color: #f9f9f9;
+            border: 1px solid #eee;
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            min-height: 100px;
+        }
+
+        .step-instructions h2 {
+            font-size: 1.75rem;
+            color: var(--brand-green);
+            margin-top: 0;
+            margin-bottom: 0.5rem;
+        }
+
+        .step-instructions p {
+            font-size: 1.25rem;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1.5rem;
+        }
+
+        .nav-buttons button {
+            font-family: var(--font-family);
+            font-size: 1.1rem;
+            font-weight: bold;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            background-color: var(--brand-green);
+            color: white;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(10, 104, 71, 0.3);
+        }
+
+        .nav-buttons button:hover:not(:disabled) {
+            background-color: #085036;
+            box-shadow: 0 6px 15px rgba(10, 104, 71, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .nav-buttons button:disabled {
+            background-color: #c0c0c0;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        /* Animation States */
+        .stage-element.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+        
+        /* Drying Animation */
+        .elem-leaves.dried {
+            transform: scale(1.1) translateX(450%);
+            filter: sepia(1) hue-rotate(-50deg) saturate(1.5);
+        }
+        
+        /* Infusion Animation */
+        .elem-dried-leaves.infused, .elem-oil-bottle.infused {
+            transform: scale(0.8) translate(150%, -50%);
+        }
+        
+        .elem-double-boiler.full {
+            color: #bfa60d; /* Oil color */
+        }
+        
+        /* Straining Animation */
+        .elem-infused-oil.straining {
+            transform: scale(0.8) translate(-100%, 50%);
+        }
+        .elem-bowl.full {
+            color: #dcb20a; /* Strained oil color */
+        }
+        
+        /* Blending Animation */
+        .elem-vit-e.dropping, .elem-ess-oil.dropping {
+            transform: scale(1) translateY(200%);
+            opacity: 0;
+        }
+        
+        /* Bottling Animation */
+        .elem-final-mix.bottled {
+            transform: scale(0.1) translateY(-200%);
+            opacity: 0;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <header class="app-header">
+            <h1>Greenery Hair Oil Demo</h1>
+        </header>
+        <main class="app-main">
+            <!-- Animation stage where visuals appear -->
+            <div class="animation-stage" id="animationStage">
+                <!-- Step 0: Welcome -->
+                <div class="stage-element elem-finished" data-step="0">🧑‍🔬 🧪 🌿</div>
+                
+                <!-- Step 1: Dry Botanicals -->
+                <div class="stage-element elem-leaves" data-step="1">🌿</div>
+                <div class="stage-element elem-oven" data-step="1">📦</div>
+                <div class="stage-element elem-dried-leaves" data-step="1">🍂</div>
+
+                <!-- Step 2: Warm Infusion -->
+                <div class="stage-element elem-dried-leaves" data-step="2">🍂</div>
+                <div class="stage-element elem-oil-bottle" data-step="2">🏺</div>
+                <div class="stage-element elem-double-boiler" data-step="2">🍲</div>
+
+                <!-- Step 3: Strain -->
+                <div class="stage-element elem-infused-oil" data-step="3">🍲</div>
+                <div class="stage-element elem-strainer" data-step="3">🥅</div>
+                <div class="stage-element elem-bowl" data-step="3">🥣</div>
+                
+                <!-- Step 4: Blending & Finishing -->
+                <div class="stage-element elem-strained-oil" data-step="4">🥣</div>
+                <div class="stage-element elem-vit-e" data-step="4">💧</div>
+                <div class="stage-element elem-ess-oil" data-step="4">💧</div>
+
+                <!-- Step 5: Bottle -->
+                <div class="stage-element elem-final-mix" data-step="5">🥣</div>
+                <div class="stage-element elem-final-bottle" data-step="5">🍾</div>
+                
+                <!-- Step 6: Finish -->
+                <div class="stage-element elem-finished" data-step="6">🎉</div>
+            </div>
+
+            <!-- Step-by-step instructions -->
+            <div class="step-instructions">
+                <h2 id="stepTitle">Introduction</h2>
+                <p id="stepDescription">This presentation demonstrates the standard manufacturing process for 'Greenery' Thai Herbal Hair Oil. Press 'Next' to begin.</p>
+            </div>
+
+            <!-- Navigation -->
+            <div class="nav-buttons">
+                <button id="prevBtn" disabled>⬅️ Previous</button>
+                <button id="nextBtn">Next ➡️</button>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const steps = [
+                // Step 0: Welcome
+                {
+                    title: "Introduction",
+                    description: "This presentation demonstrates the standard manufacturing process for 'Greenery' Thai Herbal Hair Oil. Press 'Next' to begin.",
+                    animation: () => {
+                        showElements([
+                            { el: '.elem-finished[data-step="0"]' }
+                        ]);
+                    }
+                },
+                
+                // Step 1: Dry Botanicals
+                {
+                    title: "Step 1: Botanical Dehydration",
+                    description: "Fresh botanicals (pandan, kaffir lime peel) are washed, cut, and dehydrated in an oven until completely crisp.",
+                    animation: () => {
+                        // 1. Show leaves and oven
+                        showElements([
+                            { el: '.elem-leaves[data-step="1"]' },
+                            { el: '.elem-oven[data-step="1"]' }
+                        ]);
+                        
+                        // 2. Animate leaves "drying" and moving
+                        setTimeout(() => {
+                            const leaves = document.querySelector('.elem-leaves[data-step="1"]');
+                            leaves.classList.add('dried');
+                            
+                            // 3. Show dried leaves
+                            showElements([
+                                { el: '.elem-dried-leaves[data-step="1"]', delay: 800 }
+                            ]);
+                        }, 1000); // Wait 1s before animating
+                    }
+                },
+
+                // Step 2: Warm Infusion
+                {
+                    title: "Step 2: Warm Infusion",
+                    description: "The dried botanicals are added to the base oils in a double boiler. The mixture is heated, stirred periodically, and allowed to cool.",
+                    animation: () => {
+                        // 1. Show ingredients and boiler
+                        showElements([
+                            { el: '.elem-dried-leaves[data-step="2"]' },
+                            { el: '.elem-oil-bottle[data-step="2"]' },
+                            { el: '.elem-double-boiler[data-step="2"]', delay: 500 }
+                        ]);
+                        
+                        // 2. Animate ingredients moving into boiler
+                        setTimeout(() => {
+                            document.querySelector('.elem-dried-leaves[data-step="2"]').classList.add('infused');
+                            document.querySelector('.elem-oil-bottle[data-step="2"]').classList.add('infused');
+                            
+                            // 3. Show boiler as "full"
+                            setTimeout(() => {
+                                document.querySelector('.elem-double-boiler[data-step="2"]').classList.add('full');
+                            }, 800);
+                        }, 1000);
+                    }
+                },
+                
+                // Step 3: Strain
+                {
+                    title: "Step 3: Solid-Liquid Separation",
+                    description: "The cooled oil mixture is strained using a fine strainer or cheesecloth to remove all solid botanical matter.",
+                    animation: () => {
+                        // 1. Show infused oil, strainer, and bowl
+                        showElements([
+                            { el: '.elem-infused-oil[data-step="3"]' },
+                            { el: '.elem-strainer[data-step="3"]' },
+                            { el: '.elem-bowl[data-step="3"]', delay: 500 }
+                        ]);
+                        
+                        // 2. Animate oil "pouring"
+                        setTimeout(() => {
+                            document.querySelector('.elem-infused-oil[data-step="3"]').classList.add('straining');
+                            
+                            // 3. Show bowl as "full"
+                            setTimeout(() => {
+                                document.querySelector('.elem-bowl[data-step="3"]').classList.add('full');
+                            }, 800);
+                        }, 1000);
+                    }
+                },
+
+                // Step 4: Blending & Finishing
+                {
+                    title: "Step 4: Blending Additives",
+                    description: "To the strained oil, additives such as Vitamin E (antioxidant) and optional essential oils are blended thoroughly.",
+                    animation: () => {
+                        // 1. Show strained oil and droppers
+                        showElements([
+                            { el: '.elem-strained-oil[data-step="4"]' },
+                            { el: '.elem-vit-e[data-step="4"]' },
+                            { el: '.elem-ess-oil[data-step="4"]', delay: 300 }
+                        ]);
+                        
+                        // 2. Animate drops
+                        setTimeout(() => {
+                            document.querySelector('.elem-vit-e[data-step="4"]').classList.add('dropping');
+                            document.querySelector('.elem-ess-oil[data-step="4"]').classList.add('dropping');
+                        }, 1000);
+                    }
+                },
+
+                // Step 5: Bottle
+                {
+                    title: "Step 5: Bottling and Labeling",
+                    description: "The final product is blended one last time, then bottled and labeled into samples (e.g., A, B, C) for testing.",
+                    animation: () => {
+                        // 1. Show final mix and bottle
+                        showElements([
+                            { el: '.elem-final-mix[data-step="5"]' },
+                            { el: '.elem-final-bottle[data-step="5"]', delay: 500 }
+                        ]);
+                        
+                        // 2. Animate "pouring" into bottle
+                        setTimeout(() => {
+                            document.querySelector('.elem-final-mix[data-step="5"]').classList.add('bottled');
+                        }, 1000);
+                    }
+                },
+
+                // Step 6: Finish
+                {
+                    title: "Conclusion",
+                    description: "The manufacturing process is complete. The product is now ready for testing and evaluation.",
+                    animation: () => {
+                        showElements([
+                            { el: '.elem-finished[data-step="6"]' }
+                        ]);
+                    }
+                }
+            ];
+
+            let currentStep = 0;
+            const stage = document.getElementById('animationStage');
+            const titleEl = document.getElementById('stepTitle');
+            const descEl = document.getElementById('stepDescription');
+            const nextBtn = document.getElementById('nextBtn');
+            const prevBtn = document.getElementById('prevBtn');
+
+            function updateUI() {
+                const step = steps[currentStep];
+                
+                // Update text
+                titleEl.textContent = step.title;
+                descEl.textContent = step.description;
+
+                // Update buttons
+                prevBtn.disabled = (currentStep === 0);
+                nextBtn.disabled = (currentStep === steps.length - 1);
+                
+                // Clear stage
+                const allElements = document.querySelectorAll('.stage-element');
+                allElements.forEach(el => {
+                    el.className = el.className.replace(/ visible| dried| infused| straining| full| dropping| bottled/g, '');
+                    el.style.transitionDelay = '0s';
+                });
+
+                // Run animation
+                step.animation();
+            }
+            
+            // Helper function to show elements with optional delay
+            function showElements(elements) {
+                elements.forEach(item => {
+                    const el = document.querySelector(item.el);
+                    if (el) {
+                        setTimeout(() => {
+                            el.classList.add('visible');
+                        }, item.delay || 0);
+                    }
+                });
+            }
+
+            // Event Listeners
+            nextBtn.addEventListener('click', () => {
+                if (currentStep < steps.length - 1) {
+                    currentStep++;
+                    updateUI();
+                }
+            });
+
+            prevBtn.addEventListener('click', () => {
+                if (currentStep > 0) {
+                    currentStep--;
+                    updateUI();
+                }
+            });
+
+            // Initial load
+            updateUI();
+        });
+    </script>
+
+</body>
+</html>
